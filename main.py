@@ -4664,20 +4664,27 @@ async def auto_source_poller():
 async def userbot_worker(session_str: str):
     api_status["userbot_status"] = "starting"
     api_status["userbot_error"] = ""
-    logger.info("Userbot worker starting...")
+    logger.info("=" * 60)
+    logger.info("USERBOT WORKER STARTING")
+    logger.info("=" * 60)
 
     if not USERBOT_API_ID or USERBOT_API_ID == 1234567:
         api_status["userbot_status"] = "api_id_missing"
         api_status["userbot_error"] = "USERBOT_API_ID not configured"
+        logger.error("❌ USERBOT_API_ID missing")
         return
     if not USERBOT_API_HASH:
         api_status["userbot_status"] = "api_hash_missing"
         api_status["userbot_error"] = "USERBOT_API_HASH not configured"
+        logger.error("❌ USERBOT_API_HASH missing")
         return
     if not session_str or not session_str.strip():
         api_status["userbot_status"] = "session_missing"
         api_status["userbot_error"] = "No session configured"
+        logger.error("❌ Session string empty")
         return
+
+    logger.info(f"✅ Config valid | API_ID={USERBOT_API_ID} | session_len={len(session_str.strip())}")
 
     def build_watch_set() -> Set[int]:
         result: Set[int] = set()
@@ -4702,22 +4709,48 @@ async def userbot_worker(session_str: str):
             pass
         return result
 
-    if TELEGRAM_PROXY_USER and TELEGRAM_PROXY_PASS:
-        _proxy = (
-            TELEGRAM_PROXY_TYPE, TELEGRAM_PROXY_HOST, TELEGRAM_PROXY_PORT,
-            True, TELEGRAM_PROXY_USER, TELEGRAM_PROXY_PASS
-        )
-    else:
-        _proxy = (TELEGRAM_PROXY_TYPE, TELEGRAM_PROXY_HOST, TELEGRAM_PROXY_PORT)
+    logger.info(f"📋 Watch groups configured: {len(build_watch_set())}")
 
-    client = TelegramClient(
-        StringSession(session_str.strip()),
-        USERBOT_API_ID, USERBOT_API_HASH,
-        connection_retries=10, retry_delay=3, auto_reconnect=True,
-        request_retries=10, timeout=30, flood_sleep_threshold=60,
-        proxy=_proxy,
-    )
-    userbot_client_holder["client"] = client
+    proxy_host = os.getenv("TELEGRAM_PROXY_HOST", "").strip()
+    proxy_port_str = os.getenv("TELEGRAM_PROXY_PORT", "").strip()
+    proxy_type = os.getenv("TELEGRAM_PROXY_TYPE", "socks5").strip()
+    proxy_user = os.getenv("TELEGRAM_PROXY_USER", "").strip()
+    proxy_pass = os.getenv("TELEGRAM_PROXY_PASS", "").strip()
+
+    proxy_config = None
+    if proxy_host and proxy_port_str:
+        try:
+            proxy_port = int(proxy_port_str)
+            if proxy_user and proxy_pass:
+                proxy_config = (proxy_type, proxy_host, proxy_port, True, proxy_user, proxy_pass)
+            else:
+                proxy_config = (proxy_type, proxy_host, proxy_port)
+            logger.info(f"🔒 Using proxy: {proxy_type}://{proxy_host}:{proxy_port}")
+        except ValueError:
+            logger.warning(f"⚠️ Invalid proxy port '{proxy_port_str}' — using direct")
+            proxy_config = None
+    else:
+        logger.info("🔓 Direct connection (no proxy)")
+
+    try:
+        client = TelegramClient(
+            StringSession(session_str.strip()),
+            USERBOT_API_ID, USERBOT_API_HASH,
+            connection_retries=5,
+            retry_delay=2,
+            auto_reconnect=True,
+            request_retries=5,
+            timeout=20,
+            flood_sleep_threshold=60,
+            proxy=proxy_config,
+        )
+        userbot_client_holder["client"] = client
+        logger.info("✅ TelegramClient created")
+    except Exception as e:
+        api_status["userbot_status"] = "client_create_error"
+        api_status["userbot_error"] = str(e)[:300]
+        logger.error(f"❌ TelegramClient creation failed: {e}")
+        return
 
     @client.on(events.NewMessage())
     async def handler(event):
@@ -4736,6 +4769,7 @@ async def userbot_worker(session_str: str):
                 return
 
             api_status["userbot_total_seen"] = api_status.get("userbot_total_seen", 0) + 1
+            logger.info(f"📨 MSG_SEEN | chat={chat_id} | text={text[:80]}")
 
             if _detect_call_notification(text):
                 source_title = "Unknown"
@@ -4827,6 +4861,7 @@ async def userbot_worker(session_str: str):
             try:
                 userbot_process_queue.put_nowait(queue_item)
                 api_status["userbot_queue_size"] = userbot_process_queue.qsize()
+                logger.info(f"📥 QUEUED | src={source_title} | qsize={userbot_process_queue.qsize()}")
             except asyncio.QueueFull:
                 logger.error("OTP process queue FULL — dropping message!")
                 record_skip(f"QUEUE_FULL: {source_title}")
@@ -4843,32 +4878,36 @@ async def userbot_worker(session_str: str):
     while True:
         connect_attempt += 1
         try:
-            logger.info(f"Userbot connect attempt #{connect_attempt}...")
+            logger.info(f"🔌 Connect attempt #{connect_attempt}...")
+            api_status["userbot_status"] = "connecting"
+
             try:
                 await asyncio.wait_for(client.connect(), timeout=30)
+                logger.info(f"✅ Connected (attempt #{connect_attempt})")
             except asyncio.TimeoutError:
                 api_status["userbot_status"] = "connect_timeout"
                 api_status["userbot_error"] = "Connection timeout after 30s"
-                logger.error(f"Userbot connect TIMEOUT attempt #{connect_attempt} — retrying in 10s")
+                logger.error(f"❌ Connect TIMEOUT attempt #{connect_attempt} — retry in 10s")
                 await asyncio.sleep(10)
                 continue
             except Exception as e:
                 api_status["userbot_status"] = "connect_error"
                 api_status["userbot_error"] = str(e)[:300]
-                logger.error(f"Userbot connect error attempt #{connect_attempt}: {e}")
+                logger.error(f"❌ Connect error attempt #{connect_attempt}: {e}")
                 await asyncio.sleep(10)
                 continue
 
             try:
                 authorized = await asyncio.wait_for(client.is_user_authorized(), timeout=15)
+                logger.info(f"🔐 Authorization: {authorized}")
             except Exception as e:
+                logger.error(f"⚠️ Auth check failed: {e}")
                 authorized = False
-                logger.error(f"Auth check failed: {e}")
 
             if not authorized:
                 api_status["userbot_status"] = "session_invalid"
                 api_status["userbot_error"] = "Session expired — re-authenticate"
-                logger.error("USERBOT SESSION INVALID — re-auth needed via admin panel")
+                logger.error("🚨 USERBOT SESSION INVALID — re-auth needed")
                 try:
                     await notify_admin(
                         "🚨 <b>Userbot Session Invalid!</b>\n\n"
@@ -4885,24 +4924,25 @@ async def userbot_worker(session_str: str):
                 api_status["userbot_status"] = "running"
                 api_status["userbot_username"] = me.username or str(me.id)
                 api_status["userbot_error"] = ""
-                logger.info(f"Userbot active as @{me.username or me.id} (attempt #{connect_attempt})")
+                logger.info(f"✅ Userbot active as @{me.username or me.id}")
                 connect_attempt = 0
             except Exception as e:
                 api_status["userbot_status"] = "getme_error"
                 api_status["userbot_error"] = str(e)[:300]
-                logger.error(f"get_me failed: {e}")
+                logger.error(f"❌ get_me failed: {e}")
                 await asyncio.sleep(10)
                 continue
 
             try:
+                logger.info("👂 Listening for messages...")
                 await client.run_until_disconnected()
-                logger.warning("Userbot disconnected — reconnecting in 3s...")
+                logger.warning("⚠️ Userbot disconnected — reconnect in 3s")
                 await asyncio.sleep(3)
             except asyncio.CancelledError:
                 logger.info("Userbot task cancelled")
                 raise
             except Exception as e:
-                logger.error(f"Userbot run error: {e}")
+                logger.error(f"❌ Run error: {e}")
                 await asyncio.sleep(5)
 
             try:
@@ -4911,10 +4951,10 @@ async def userbot_worker(session_str: str):
                 pass
 
         except asyncio.CancelledError:
-            logger.info("Userbot outer task cancelled")
+            logger.info("Userbot outer cancelled")
             raise
         except Exception as e:
-            logger.error(f"Userbot outer loop error: {e}")
+            logger.error(f"❌ Outer loop error: {e}")
             await asyncio.sleep(10)
 
 def normalize_source(source: str) -> str:
