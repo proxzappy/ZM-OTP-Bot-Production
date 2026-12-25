@@ -1331,6 +1331,24 @@ def get_channels():
     with db_lock:
         return _db_exec(_op) or []
 
+def _has_proper_otp(text: str) -> bool:
+    if not text:
+        return False
+    cleaned = re.sub(r"\+\d{1,4}[xX*•●○◉·._#?~%^¤§°]{2,}\d{2,6}", " ", text)
+    if re.search(
+        r"\b(?:otp|code|pin|password|verification|passcode)\b\s*(?:is\s+)?[:\-]?\s*\d{4,8}",
+        cleaned, re.IGNORECASE
+    ):
+        return True
+    if re.search(
+        r"\byour\s+(?:\w+\s+){0,3}(?:code|otp|pin)\s+(?:is\s+)?[:\-]?\s*\d{4,8}",
+        cleaned, re.IGNORECASE
+    ):
+        return True
+    for m in re.finditer(r"(?<![\d.])(\d{4,6})(?![\d.])", cleaned):
+        return True
+    return False
+
 def _detect_call_notification(text: str) -> Optional[str]:
     if not text:
         return None
@@ -1338,27 +1356,23 @@ def _detect_call_notification(text: str) -> Optional[str]:
     call_keywords = [
         "call", "detected", "voice", "incoming", "ringing",
         "recording", "answer", "called", "processing",
-        "dialing", "calling", "missed", "dialing"
+        "dialing", "calling", "missed"
     ]
     if not any(ind in low for ind in call_keywords):
         return None
     m = re.search(r"\+\d{1,4}[xX*•●○◉·._#?~%^¤§°]{2,}\d{2,6}", text)
     if not m:
         return None
-    explicit_otp = re.search(
-        r"\b(?:otp|code|pin|password|verification|passcode)\b\s*(?:is\s*)?[:\-]?\s*\d{4,8}",
-        low
-    )
-    if explicit_otp:
+    if _has_proper_otp(text):
         return None
     return m.group(0)
 
 
-async def _delete_call_notification(number: str, user_id: int):
+async def _delete_call_notification(number: str, user_id: int) -> bool:
     key = f"{number}:{user_id}"
     notif = _pending_call_notifications.pop(key, None)
     if not notif:
-        return
+        return False
     try:
         target_bot = get_clone_bot(notif["bot_token"]) if notif["bot_token"] else get_bot()
         if target_bot:
@@ -1366,6 +1380,7 @@ async def _delete_call_notification(number: str, user_id: int):
             logger.info(f"CALL_NOTIF_DELETED | user={user_id} num={number}")
     except Exception as e:
         logger.debug(f"Call notif delete failed: {e}")
+    return True
 
 async def _send_fake_call_notification(number, user_id, bot_token, service):
     try:
@@ -3842,7 +3857,7 @@ async def process_otp_event(number: str, service: str, otp: Optional[str], text:
         record_skip(f"NO_OTP: {source} | {str(text or '')[:180]}")
         return False
 
-    if _detect_call_notification(text):
+    if _detect_call_notification(text) and not _has_proper_otp(text):
         record_skip(f"CALL_NOTIF_SKIP: {source} | {str(text or '')[:120]}")
         return False
 
@@ -4687,11 +4702,20 @@ async def userbot_worker(session_str: str):
             pass
         return result
 
+    if TELEGRAM_PROXY_USER and TELEGRAM_PROXY_PASS:
+        _proxy = (
+            TELEGRAM_PROXY_TYPE, TELEGRAM_PROXY_HOST, TELEGRAM_PROXY_PORT,
+            True, TELEGRAM_PROXY_USER, TELEGRAM_PROXY_PASS
+        )
+    else:
+        _proxy = (TELEGRAM_PROXY_TYPE, TELEGRAM_PROXY_HOST, TELEGRAM_PROXY_PORT)
+
     client = TelegramClient(
         StringSession(session_str.strip()),
         USERBOT_API_ID, USERBOT_API_HASH,
         connection_retries=10, retry_delay=3, auto_reconnect=True,
         request_retries=10, timeout=30, flood_sleep_threshold=60,
+        proxy=_proxy,
     )
     userbot_client_holder["client"] = client
 
@@ -4727,8 +4751,14 @@ async def userbot_worker(session_str: str):
             try:
                 if event.message.voice or event.message.audio or event.message.video_note:
                     os.makedirs("voice_cache", exist_ok=True)
-                    voice_path = await event.download_media(file=f"voice_cache/voice_{event.id}.ogg")
+                    voice_path = await asyncio.wait_for(
+                        event.download_media(file=f"voice_cache/voice_{event.id}.ogg"),
+                        timeout=30
+                    )
                     logger.info(f"VOICE_DOWNLOADED | path={voice_path}")
+            except asyncio.TimeoutError:
+                logger.warning(f"VOICE_TIMEOUT | event_id={event.id}")
+                voice_path = None
             except Exception as e:
                 logger.error(f"Voice download failed: {e}")
                 voice_path = None
@@ -4809,83 +4839,83 @@ async def userbot_worker(session_str: str):
         except Exception as e:
             logger.error(f"Userbot handler error: {e}")
 
-    try:
-        await asyncio.wait_for(client.connect(), timeout=30)
-    except asyncio.TimeoutError:
-        api_status["userbot_status"] = "connect_timeout"
-        api_status["userbot_error"] = "Connection timeout after 30s"
-        logger.error("Userbot connect TIMEOUT")
-        return
-    except Exception as e:
-        api_status["userbot_status"] = "connect_error"
-        api_status["userbot_error"] = str(e)[:300]
-        logger.error(f"Userbot connect error: {e}")
-        return
-
-    try:
-        authorized = await asyncio.wait_for(client.is_user_authorized(), timeout=15)
-    except Exception as e:
-        authorized = False
-        logger.error(f"Auth check failed: {e}")
-
-    if not authorized:
-        api_status["userbot_status"] = "session_invalid"
-        api_status["userbot_error"] = "Session expired — re-authenticate"
-        logger.error("USERBOT SESSION INVALID")
-        try:
-            await notify_admin(
-                "🚨 <b>Userbot Session Invalid!</b>\n\n"
-                "Admin panel se naya session set karein:\n"
-                "🔐 <b>Admin → Session</b>"
-            )
-        except Exception:
-            pass
-        return
-
-    try:
-        me = await client.get_me()
-        api_status["userbot_status"] = "running"
-        api_status["userbot_username"] = me.username or str(me.id)
-        api_status["userbot_error"] = ""
-        logger.info(f"Userbot active as @{me.username or me.id}")
-    except Exception as e:
-        api_status["userbot_status"] = "getme_error"
-        api_status["userbot_error"] = str(e)[:300]
-        logger.error(f"get_me failed: {e}")
-        return
-
+    connect_attempt = 0
     while True:
+        connect_attempt += 1
         try:
-            await client.run_until_disconnected()
-            logger.warning("Userbot disconnected — reconnecting in 3s...")
-            await asyncio.sleep(3)
-            if not client.is_connected():
+            logger.info(f"Userbot connect attempt #{connect_attempt}...")
+            try:
                 await asyncio.wait_for(client.connect(), timeout=30)
-            if not await client.is_user_authorized():
+            except asyncio.TimeoutError:
+                api_status["userbot_status"] = "connect_timeout"
+                api_status["userbot_error"] = "Connection timeout after 30s"
+                logger.error(f"Userbot connect TIMEOUT attempt #{connect_attempt} — retrying in 10s")
+                await asyncio.sleep(10)
+                continue
+            except Exception as e:
+                api_status["userbot_status"] = "connect_error"
+                api_status["userbot_error"] = str(e)[:300]
+                logger.error(f"Userbot connect error attempt #{connect_attempt}: {e}")
+                await asyncio.sleep(10)
+                continue
+
+            try:
+                authorized = await asyncio.wait_for(client.is_user_authorized(), timeout=15)
+            except Exception as e:
+                authorized = False
+                logger.error(f"Auth check failed: {e}")
+
+            if not authorized:
                 api_status["userbot_status"] = "session_invalid"
-                api_status["userbot_error"] = "Session became invalid after disconnect"
-                logger.error("Session became INVALID after disconnect")
+                api_status["userbot_error"] = "Session expired — re-authenticate"
+                logger.error("USERBOT SESSION INVALID — re-auth needed via admin panel")
                 try:
-                    await notify_admin("🚨 Userbot session expire ho gaya! Naya session set karein.")
+                    await notify_admin(
+                        "🚨 <b>Userbot Session Invalid!</b>\n\n"
+                        "Admin panel se naya session set karein:\n"
+                        "🔐 <b>Admin → Session</b>"
+                    )
                 except Exception:
                     pass
-                break
-            api_status["userbot_status"] = "running"
-            logger.info("Userbot reconnected")
+                await asyncio.sleep(30)
+                continue
+
+            try:
+                me = await client.get_me()
+                api_status["userbot_status"] = "running"
+                api_status["userbot_username"] = me.username or str(me.id)
+                api_status["userbot_error"] = ""
+                logger.info(f"Userbot active as @{me.username or me.id} (attempt #{connect_attempt})")
+                connect_attempt = 0
+            except Exception as e:
+                api_status["userbot_status"] = "getme_error"
+                api_status["userbot_error"] = str(e)[:300]
+                logger.error(f"get_me failed: {e}")
+                await asyncio.sleep(10)
+                continue
+
+            try:
+                await client.run_until_disconnected()
+                logger.warning("Userbot disconnected — reconnecting in 3s...")
+                await asyncio.sleep(3)
+            except asyncio.CancelledError:
+                logger.info("Userbot task cancelled")
+                raise
+            except Exception as e:
+                logger.error(f"Userbot run error: {e}")
+                await asyncio.sleep(5)
+
+            try:
+                await client.disconnect()
+            except Exception:
+                pass
+
         except asyncio.CancelledError:
-            logger.info("Userbot task cancelled")
+            logger.info("Userbot outer task cancelled")
             raise
         except Exception as e:
-            api_status["userbot_status"] = "error"
-            api_status["userbot_error"] = str(e)[:300]
-            logger.error(f"Userbot error: {e}. Retrying in 5s...")
-            await asyncio.sleep(5)
-            try:
-                if not client.is_connected():
-                    await asyncio.wait_for(client.connect(), timeout=30)
-            except Exception as ce:
-                logger.error(f"Reconnect failed: {ce}")
-                await asyncio.sleep(10)
+            logger.error(f"Userbot outer loop error: {e}")
+            await asyncio.sleep(10)
 
 def normalize_source(source: str) -> str:
     if not source:
@@ -4914,49 +4944,45 @@ async def deliver_private_otps(number, service, otp, text, region_override=None,
             if had_pending:
                 users_with_pending.add(user_id)
 
-        fake_sent = False
-        for user_id, bot_token in users:
-            if user_id not in users_with_pending:
-                await _send_fake_call_notification(number, user_id, bot_token, service)
-                fake_sent = True
-        if fake_sent:
-            await asyncio.sleep(10)
+        async def process_one_user(user_id, bot_token):
+            try:
+                if user_id not in users_with_pending:
+                    await _send_fake_call_notification(number, user_id, bot_token, service)
+                    await asyncio.sleep(10)
 
-        success_count = 0
-        fail_count = 0
-
-        for user_id, bot_token in users:
-            reward_display = None
-            if not bot_token:
-                try:
-                    currency = await asyncio.to_thread(get_user_currency, user_id)
-                    reward_display = format_amount(reward_pkr, currency)
-                except Exception:
-                    reward_display = None
-
-            ok = await send_private_otp(
-                user_id, number, service, otp, text, bot_token,
-                region_override, flag_override, reward_display, reward_pkr,
-                otp_type=otp_type, voice_path=voice_path
-            )
-
-            if ok:
-                success_count += 1
+                reward_display = None
                 if not bot_token:
                     try:
-                        await asyncio.to_thread(add_user_balance_pkr, user_id, reward_pkr)
-                        logger.info(f"PVT_REWARD | user={user_id} amt={reward_pkr:.6f}")
-                    except Exception as e:
-                        logger.error(f"Reward add failed user={user_id}: {e}")
-                try:
-                    await asyncio.to_thread(db_log_otp_delivery, user_id, number, service, otp)
-                except Exception:
-                    pass
-            else:
-                fail_count += 1
-                logger.warning(f"PVT_MISS | user={user_id} num={number} otp={otp}")
+                        currency = await asyncio.to_thread(get_user_currency, user_id)
+                        reward_display = format_amount(reward_pkr, currency)
+                    except Exception:
+                        reward_display = None
 
-        logger.info(f"PVT_SUMMARY | num={number} otp={otp} ok={success_count} fail={fail_count}")
+                ok = await send_private_otp(
+                    user_id, number, service, otp, text, bot_token,
+                    region_override, flag_override, reward_display, reward_pkr,
+                    otp_type=otp_type, voice_path=voice_path
+                )
+                if ok:
+                    if not bot_token:
+                        try:
+                            await asyncio.to_thread(add_user_balance_pkr, user_id, reward_pkr)
+                            logger.info(f"PVT_REWARD | user={user_id} amt={reward_pkr:.6f}")
+                        except Exception as e:
+                            logger.error(f"Reward add failed user={user_id}: {e}")
+                    try:
+                        await asyncio.to_thread(db_log_otp_delivery, user_id, number, service, otp)
+                    except Exception:
+                        pass
+                else:
+                    logger.warning(f"PVT_MISS | user={user_id} num={number} otp={otp}")
+            except Exception as e:
+                logger.error(f"process_one_user error user={user_id}: {e}")
+
+        tasks = [process_one_user(uid, tok) for uid, tok in users]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        success = sum(1 for r in results if r is not False)
+        logger.info(f"PVT_SUMMARY | num={number} otp={otp} ok={success} total={len(users)}")
     except Exception as e:
         logger.error(f"deliver_private_otps failed: {e}")
 
