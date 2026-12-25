@@ -1,0 +1,633 @@
+2026-12-25 13:31:36,728 - __main__ - INFO - ==================================================
+2026-12-25 13:31:36,728 - __main__ - INFO - Starting ᴢᴍ ᴏᴛᴘ ʙᴏᴛ
+2026-12-25 13:31:36,728 - __main__ - INFO - ==================================================
+2026-12-25 13:31:37,013 - __main__ - INFO - Saved session found — starting userbot.
+2026-12-25 13:31:37,018 - __main__ - INFO - Service push worker started
+2026-12-25 13:31:37,895 - __main__ - INFO - Forwarder bot polling started
+2026-12-25 13:31:37,928 - __main__ - INFO - Bot polling started on attempt 1.
+2026-12-25 13:31:37,956 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:31:39,125 - __main__ - INFO - ============================================================
+2026-12-25 13:31:39,125 - __main__ - INFO - USERBOT WORKER STARTING
+2026-12-25 13:31:39,125 - __main__ - INFO - ============================================================
+2026-12-25 13:31:39,126 - __main__ - INFO - ✅ Config valid | API_ID=2040 | session_len=353
+2026-12-25 13:31:39,126 - __main__ - INFO - 📋 Watch groups configured: 11
+2026-12-25 13:31:39,126 - __main__ - INFO - 🔓 Direct connection (no proxy)
+2026-12-25 13:31:39,127 - __main__ - INFO - ✅ TelegramClient created
+2026-12-25 13:31:39,127 - __main__ - INFO - 🔌 Connect attempt #1...
+2026-12-25 13:31:40,161 - __main__ - INFO - ✅ Connected (attempt #1)
+2026-12-25 13:31:40,162 - __main__ - INFO - 🔐 Authorization: True
+2026-12-25 13:31:40,329 - __main__ - INFO - ✅ Userbot active as @zappymods
+2026-12-25 13:31:40,330 - __main__ - INFO - 👂 Listening for messages...
+2026-12-25 13:31:45,549 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004435118518 | text=🇬🇧 #GB 📩 +4473CDY282 |
+🎙 English
+FB-98081 is your Facebook confirmation code 
+@m
+2026-12-25 13:31:45,564 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=✅ Call Captured: 🇫🇰 Falkland Islands in 📱 WhatsApp
+📞 Number: 500•3643
+⏱ Duration
+2026-12-25 13:31:45,942 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_333279.ogg
+2026-12-25 13:31:46,456 - __main__ - INFO - 📥 QUEUED | src=Nexus Lite Otp | qsize=1
+2026-12-25 13:31:46,769 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇱 #ML 📩 +2237CDY928 |
+🎙 English
+<#> Your WhatsApp Business account is being reg
+2026-12-25 13:31:46,796 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=1
+2026-12-25 13:31:46,965 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=1
+2026-12-25 13:31:47,002 - __main__ - INFO - Cloned bot clone_1796747750_8567774902 running.
+2026-12-25 13:31:47,838 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=8232653611 num=+8562052007500
+2026-12-25 13:31:48,894 - __main__ - INFO - Cloned bot clone_1798015654_9218793870 running.
+2026-12-25 13:31:49,732 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003464114930 | text=↠ 🇨🇮 #CI 📱 225xxx536 #French ┨🌩
+2026-12-25 13:31:49,924 - __main__ - INFO - 📥 QUEUED | src=⚡ Oᴛᴘ Gʀᴏᴜᴘ × Rᴀᴋɪʙ Tᴇᴄʜ ⚡ | qsize=2
+2026-12-25 13:31:50,423 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY325 |
+🎙 English
+<#> Your WhatsApp Business code 822-017
+Don't s
+2026-12-25 13:31:50,425 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=3
+2026-12-25 13:31:50,902 - __main__ - INFO - Cloned bot clone_1798018022_8863698632 running.
+2026-12-25 13:31:51,315 - __main__ - ERROR - fake call notif failed: Unauthorized
+2026-12-25 13:31:52,092 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:31:52,895 - __main__ - INFO - Cloned bot clone_1798020813_8474129177 running.
+2026-12-25 13:31:54,170 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY260 |
+🎙 English
+<#> Your WhatsApp code: 684-996
+Don't share thi
+2026-12-25 13:31:54,171 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=4
+2026-12-25 13:31:54,644 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=🔔 New Call Detected: 🇻🇳 Vietnam in 📱 WhatsApp
+📞 Number: 84•3241
+⏳ Status: Record
+2026-12-25 13:31:54,646 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=5
+2026-12-25 13:31:54,904 - __main__ - INFO - Cloned bot clone_1798022610_9006798181 running.
+2026-12-25 13:31:56,609 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY148 |
+🎙 English
+<#> Your WhatsApp code: 497-683
+Don't share thi
+2026-12-25 13:31:56,610 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=6
+2026-12-25 13:31:56,906 - __main__ - INFO - Cloned bot clone_1798027882_8651632613 running.
+2026-12-25 13:31:58,267 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:31:58,929 - __main__ - INFO - Cloned bot clone_1798029477_8777443870 running.
+2026-12-25 13:31:59,567 - __main__ - INFO - PVT_OK | user=8232653611 num=+8562052007500 otp=833517 voice=True
+2026-12-25 13:31:59,997 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY202 |
+🎙 English
+<#> Your WhatsApp Business code 653-628
+Don't s
+2026-12-25 13:31:59,999 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=7
+2026-12-25 13:32:00,921 - __main__ - INFO - Cloned bot clone_1798034203_8797798154 running.
+2026-12-25 13:32:01,270 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=🔔 New Call Detected: 🇱🇧 Lebanon in 📱 WhatsApp
+📞 Number: 961•6487
+⏳ Status: Recor
+2026-12-25 13:32:01,438 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=8
+2026-12-25 13:32:02,162 - __main__ - WARNING - PVT_ERR | user=8627260961 attempt=1 | Unauthorized
+2026-12-25 13:32:02,912 - __main__ - INFO - Cloned bot clone_1798041966_9235601805 running.
+2026-12-25 13:32:03,130 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:04,174 - __main__ - WARNING - PVT_ERR | user=8627260961 attempt=2 | Unauthorized
+2026-12-25 13:32:04,439 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇱 #ML 📩 +2239CDY236 |
+🎙 English
+<#> Your WhatsApp Business account is being reg
+2026-12-25 13:32:04,440 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=9
+2026-12-25 13:32:04,901 - __main__ - INFO - Cloned bot clone_1798050006_7860914286 running.
+2026-12-25 13:32:05,887 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:05,901 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:06,178 - __main__ - WARNING - PVT_ERR | user=8627260961 attempt=3 | Unauthorized
+2026-12-25 13:32:06,271 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:06,943 - __main__ - INFO - Cloned bot clone_1798054704_7608048905 running.
+2026-12-25 13:32:07,647 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY558 |
+🎙 Arabic
+# لا تشارك رمز واتساب مع أحد ‎764-230
+4sgLq1p5sV
+2026-12-25 13:32:07,648 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=10
+2026-12-25 13:32:07,679 - __main__ - ERROR - PVT_FAIL | user=8627260961 num=+8562052007500 otp=833517 | Unauthorized
+2026-12-25 13:32:07,680 - __main__ - WARNING - PVT_MISS | user=8627260961 num=+8562052007500 otp=833517
+2026-12-25 13:32:07,681 - __main__ - INFO - PVT_SUMMARY | num=+8562052007500 otp=833517 ok=2 total=2
+2026-12-25 13:32:07,682 - __main__ - INFO - Ambiguous delivered to +8562052007500 (svc=whatsapp)
+2026-12-25 13:32:08,250 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004327223738 | text=
+2026-12-25 13:32:08,304 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=6640255506 num=+923553950500
+2026-12-25 13:32:08,418 - __main__ - INFO - 📥 QUEUED | src=SV OTP ZONE | qsize=11
+2026-12-25 13:32:08,898 - __main__ - INFO - Cloned bot clone_1798054886_8616032649 running.
+2026-12-25 13:32:09,509 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇫🇰 |☎️ +5005••2485
+🔄 Processing Call (🔘=1798205526.18121906)
+2026-12-25 13:32:09,694 - __main__ - INFO - CALL_DETECTED no users | num=+50065005
+2026-12-25 13:32:10,248 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY757 |
+🎙 Arabic
+<#> كود ‏واتساب الخاص بك: ‎483-434
+لا تطلع أحداً
+2026-12-25 13:32:10,249 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=12
+2026-12-25 13:32:10,250 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY366 |
+🎙 English
+<#> Your WhatsApp Business code 280-419
+Don't s
+2026-12-25 13:32:10,251 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=13
+2026-12-25 13:32:10,252 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY793 |
+🎙 English
+<#> Your WhatsApp Business code 648-260
+Don't s
+2026-12-25 13:32:10,253 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=14
+2026-12-25 13:32:10,926 - __main__ - INFO - Cloned bot clone_1798077657_8187372526 running.
+2026-12-25 13:32:11,266 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003464114930 | text=↠ 🇨🇮 #CI 📱 225xxx708 #French ┨🌩
+2026-12-25 13:32:11,268 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002717088045 | text=🇾🇪 YE | 😳 IMO
+🦋
+📞 +9677****9939
+
+____________________
+🐍 OTP: 9007 🐍
+
+📩 Full Mess
+2026-12-25 13:32:11,274 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY881 |
+🎙 Malay
+<#> Kod WhatsApp Anda: 745-229
+Jangan kongsikan k
+2026-12-25 13:32:11,444 - __main__ - INFO - 📥 QUEUED | src=Mr Chandio otp | qsize=15
+2026-12-25 13:32:11,446 - __main__ - INFO - 📥 QUEUED | src=⚡ Oᴛᴘ Gʀᴏᴜᴘ × Rᴀᴋɪʙ Tᴇᴄʜ ⚡ | qsize=16
+2026-12-25 13:32:11,450 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=17
+2026-12-25 13:32:12,904 - __main__ - INFO - Cloned bot clone_1798084485_8232653611 running.
+2026-12-25 13:32:14,899 - __main__ - INFO - Cloned bot clone_1798094131_7355449882 running.
+2026-12-25 13:32:16,605 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:16,932 - __main__ - INFO - Cloned bot clone_1798104312_8863096828 running.
+2026-12-25 13:32:17,339 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇱 #ML 📩 +2239CDY952 |
+🎙 English
+<#> Your WhatsApp Business account is being reg
+2026-12-25 13:32:17,340 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=18
+2026-12-25 13:32:18,405 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:18,843 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY017 |
+🎙 English
+<#> Your WhatsApp Business code 792-982
+Don't s
+2026-12-25 13:32:18,901 - __main__ - INFO - Cloned bot clone_1798110845_6856051560 running.
+2026-12-25 13:32:19,026 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=19
+2026-12-25 13:32:19,342 - __main__ - INFO - PVT_OK | user=6640255506 num=+923553950500 otp=833517 voice=True
+2026-12-25 13:32:19,355 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:19,400 - __main__ - INFO - PVT_REWARD | user=6640255506 amt=0.005500
+2026-12-25 13:32:19,403 - __main__ - INFO - PVT_SUMMARY | num=+923553950500 otp=833517 ok=1 total=1
+2026-12-25 13:32:19,403 - __main__ - INFO - Ambiguous delivered to +923553950500 (svc=whatsapp)
+2026-12-25 13:32:19,946 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY124 |
+🎙 Bengali
+WhatsApp কোড: 126-834
+কোড শেয়ার নিষেধ
+#️⃣ Prefi
+2026-12-25 13:32:20,049 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=9023960855 num=+923555385500
+2026-12-25 13:32:20,114 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=20
+2026-12-25 13:32:20,877 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:20,892 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:22,571 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇻🇳 |☎️ +8458••2760
+🔄 Processing Call (🔘=1798205540.18123569)
+2026-12-25 13:32:22,574 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=🔔 New Call Detected: 🇫🇰 Falkland Islands in 📱 WhatsApp
+📞 Number: 500•9400
+⏳ Stat
+2026-12-25 13:32:22,743 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=21
+2026-12-25 13:32:22,745 - __main__ - INFO - CALL_DETECTED no users | num=+84583992760
+2026-12-25 13:32:23,256 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY371 |
+🎙 French
+<#> Code WhatsApp : 674-404
+Ne partagez pas ce c
+2026-12-25 13:32:23,257 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=22
+2026-12-25 13:32:23,258 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY859 |
+🎙 French
+<#> Code WhatsApp Business : 652-904
+Ne partagez
+2026-12-25 13:32:23,259 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=23
+2026-12-25 13:32:23,260 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY330 |
+🎙 English
+<#> Your WhatsApp code: 747-359
+Don't share thi
+2026-12-25 13:32:23,261 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=24
+2026-12-25 13:32:23,780 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY199 |
+🎙 French
+<#> Code WhatsApp Business : 313-616
+Ne partagez
+2026-12-25 13:32:23,948 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=25
+2026-12-25 13:32:24,756 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY843 |
+🎙 English
+<#> Your WhatsApp code: 325-407
+Don't share thi
+2026-12-25 13:32:24,774 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004327223738 | text=
+2026-12-25 13:32:24,927 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=26
+2026-12-25 13:32:24,947 - __main__ - INFO - 📥 QUEUED | src=SV OTP ZONE | qsize=27
+2026-12-25 13:32:28,276 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇾🇪 #YE 📩 +9677CDY166 |
+🎙 English
+Your WhatsApp code: 665-409
+
+Don't share this c
+2026-12-25 13:32:28,277 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=28
+2026-12-25 13:32:28,278 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇱 #ML 📩 +2237CDY316 |
+🎙 English
+<#> Your WhatsApp Business account is being reg
+2026-12-25 13:32:28,279 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=29
+2026-12-25 13:32:28,279 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇾🇪 #YE 📩 +9677CDY435 |
+🎙 Arabic
+<#> كود ‏واتساب الخاص بك: ‎971-319
+لا تطلع أحداً
+2026-12-25 13:32:28,280 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=30
+2026-12-25 13:32:28,281 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY104 |
+🎙 English
+<#> Your WhatsApp Business code 594-091
+Don't s
+2026-12-25 13:32:28,282 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=31
+2026-12-25 13:32:29,108 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:29,330 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:29,344 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:29,423 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002717088045 | text=🇱🇰 SR | 😳 IMO
+🦋
+📞 +9470***0567
+
+____________________
+🐍 OTP: 3265 🐍
+
+📩 Full Messa
+2026-12-25 13:32:29,592 - __main__ - INFO - 📥 QUEUED | src=Mr Chandio otp | qsize=32
+2026-12-25 13:32:29,786 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:29,805 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:30,110 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY040 |
+🎙 Arabic
+<#> كود ‏واتساب الخاص بك: ‎959-329
+لا تطلع أحداً
+2026-12-25 13:32:30,111 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=33
+2026-12-25 13:32:30,111 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇵🇰 #PK 📩 +9235CDY979 |
+🎙 English
+<#> Your WhatsApp code: 649-627
+Don't share thi
+2026-12-25 13:32:30,113 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=34
+2026-12-25 13:32:30,983 - __main__ - INFO - PVT_OK | user=9023960855 num=+923555385500 otp=833517 voice=True
+2026-12-25 13:32:30,985 - __main__ - INFO - PVT_SUMMARY | num=+923555385500 otp=833517 ok=1 total=1
+2026-12-25 13:32:30,985 - __main__ - INFO - Ambiguous delivered to +923555385500 (svc=whatsapp)
+2026-12-25 13:32:31,195 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=9023960855 num=+923556064500
+2026-12-25 13:32:32,623 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:32,637 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:33,475 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003464114930 | text=↠ 🇨🇮 #CI 📱 225xxx528 #French ┨🌩
+2026-12-25 13:32:33,477 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=✅ Call Captured: 🇻🇳 Vietnam in 📱 WhatsApp
+📞 Number: 84•3241
+⏱ Duration: 0:14
+🔑 O
+2026-12-25 13:32:33,665 - __main__ - INFO - 📥 QUEUED | src=⚡ Oᴛᴘ Gʀᴏᴜᴘ × Rᴀᴋɪʙ Tᴇᴄʜ ⚡ | qsize=35
+2026-12-25 13:32:33,750 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_333283.ogg
+2026-12-25 13:32:34,113 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=36
+2026-12-25 13:32:34,663 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=✅ Call Captured: 🇱🇧 Lebanon in 📱 WhatsApp
+📞 Number: 961•6487
+⏱ Duration: 0:14
+🔑 
+2026-12-25 13:32:34,828 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇫🇰 |☎️ +5005••2430
+🔄 Processing Call (🔘=1798205552.18125114)
+2026-12-25 13:32:34,830 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003871557506 | text=🇵🇰 #PK 📞 +92355••203 | ▪️ Indonesian
+2026-12-25 13:32:34,855 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:34,872 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:34,905 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_333284.ogg
+2026-12-25 13:32:34,906 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=37
+2026-12-25 13:32:35,002 - __main__ - INFO - 📥 QUEUED | src=OPxOTP Group | qsize=38
+2026-12-25 13:32:35,009 - __main__ - INFO - CALL_DETECTED no users | num=+50065005
+2026-12-25 13:32:35,510 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY845 |
+🎙 English
+<#> Your WhatsApp Business code 706-572
+Don't s
+2026-12-25 13:32:35,511 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=39
+2026-12-25 13:32:35,512 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY816 |
+🎙 Arabic
+لا تشارك رمز واتساب للأعمال مع أحد ‎561-787
+rJbA
+2026-12-25 13:32:35,513 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=40
+2026-12-25 13:32:35,513 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY293 |
+🎙 English
+<#> Your WhatsApp Business code 800-824
+Don't s
+2026-12-25 13:32:35,514 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=41
+2026-12-25 13:32:38,766 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY323 |
+🎙 English
+<#> Your WhatsApp Business code 301-292
+Don't s
+2026-12-25 13:32:38,935 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=42
+2026-12-25 13:32:39,280 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:39,630 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004435118518 | text=🇬🇧 #GB 📩 +4473CDY100 |
+🎙 English
+FB-53134 is your Facebook confirmation code
+2026-12-25 13:32:39,631 - __main__ - INFO - 📥 QUEUED | src=Nexus Lite Otp | qsize=43
+2026-12-25 13:32:40,553 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY364 |
+🎙 English
+<#> Your WhatsApp code: 164-273
+Don't share thi
+2026-12-25 13:32:40,555 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=44
+2026-12-25 13:32:42,234 - __main__ - INFO - PVT_OK | user=9023960855 num=+923556064500 otp=833517 voice=True
+2026-12-25 13:32:42,236 - __main__ - INFO - PVT_SUMMARY | num=+923556064500 otp=833517 ok=1 total=1
+2026-12-25 13:32:42,236 - __main__ - INFO - Ambiguous delivered to +923556064500 (svc=whatsapp)
+2026-12-25 13:32:42,386 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY689 |
+🎙 English
+<#> Your WhatsApp Business code 735-940
+Don't s
+2026-12-25 13:32:42,556 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=45
+2026-12-25 13:32:42,598 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=9242926420 num=+923556892500
+2026-12-25 13:32:43,598 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY859 |
+🎙 English
+<#> Your WhatsApp Business code 325-355
+Don't s
+2026-12-25 13:32:43,599 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=46
+2026-12-25 13:32:47,165 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇫🇰 |☎️ +5005••2485 | 🗣 Unknown
+2026-12-25 13:32:47,369 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_1095695.ogg
+2026-12-25 13:32:47,370 - __main__ - INFO - 📥 QUEUED | src=AliOTPs | qsize=47
+2026-12-25 13:32:49,030 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY934 |
+🎙 Malay
+<#> Kod WhatsApp Business Anda: 595-973
+Jangan ko
+2026-12-25 13:32:49,032 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=48
+2026-12-25 13:32:53,472 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:53,495 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:53,586 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=🔔 New Call Detected: 🇻🇳 Vietnam in 📱 WhatsApp
+📞 Number: 84•2011
+⏳ Status: Record
+2026-12-25 13:32:53,588 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003464114930 | text=↠ 🇨🇮 #CI 📱 225xxx516 #French ┨🌩
+2026-12-25 13:32:53,616 - __main__ - INFO - PVT_OK | user=9242926420 num=+923556892500 otp=833517 voice=True
+2026-12-25 13:32:53,617 - __main__ - INFO - PVT_SUMMARY | num=+923556892500 otp=833517 ok=1 total=1
+2026-12-25 13:32:53,618 - __main__ - INFO - Ambiguous delivered to +923556892500 (svc=whatsapp)
+2026-12-25 13:32:53,756 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=49
+2026-12-25 13:32:53,758 - __main__ - INFO - 📥 QUEUED | src=⚡ Oᴛᴘ Gʀᴏᴜᴘ × Rᴀᴋɪʙ Tᴇᴄʜ ⚡ | qsize=50
+2026-12-25 13:32:54,564 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=8321155741 num=+923557169500
+2026-12-25 13:32:54,629 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:54,644 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:32:56,740 - __main__ - INFO - 📨 MSG_SEEN | chat=-1005823968057 | text=Hey there ❤️❤️❤️, and welcome to Otp! How are you?
+2026-12-25 13:32:56,741 - __main__ - INFO - 📥 QUEUED | src=Otp | qsize=51
+2026-12-25 13:32:57,758 - telegram.ext.Updater - ERROR - Exception happened while polling for updates.
+Traceback (most recent call last):
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 161, in network_retry_loop
+    await do_action()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_utils/networkloop.py", line 154, in do_action
+    action_cb_task.result()
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_updater.py", line 340, in polling_action_cb
+    updates = await self.bot.get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 680, in get_updates
+    updates = await super().get_updates(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 4767, in get_updates
+    await self._post(
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 712, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/ext/_extbot.py", line 378, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/_bot.py", line 741, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 198, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ZM-OTP-Bot-Production/.venv/lib/python3.12/site-packages/telegram/request/_baserequest.py", line 375, in _request_wrapper
+    raise exception
+telegram.error.Conflict: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running
+2026-12-25 13:32:58,838 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY783 |
+🎙 English
+<#> Your WhatsApp Business code 515-095
+Don't s
+2026-12-25 13:32:58,839 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=52
+2026-12-25 13:32:59,020 - __main__ - INFO - 📨 MSG_SEEN | chat=-1004472448082 | text=✅ Call Captured: 🇫🇰 Falkland Islands in 📱 WhatsApp
+📞 Number: 500•9400
+⏱ Duration
+2026-12-25 13:32:59,249 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_333286.ogg
+2026-12-25 13:32:59,250 - __main__ - INFO - 📥 QUEUED | src=𝗔𝗟𝗟𝗧𝗘𝗖𝗛 O T P | qsize=53
+2026-12-25 13:32:59,694 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇻🇳 |☎️ +8458••2760 | 🗣 Unknown
+2026-12-25 13:32:59,891 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_1095696.ogg
+2026-12-25 13:32:59,894 - __main__ - INFO - 📥 QUEUED | src=AliOTPs | qsize=54
+2026-12-25 13:33:02,047 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002717088045 | text=🇾🇪 YE | 😳 IMO
+🦋
+📞 +9677****4371
+
+____________________
+🐍 OTP: 0243 🐍
+
+📩 Full Mess
+2026-12-25 13:33:02,048 - __main__ - INFO - 📥 QUEUED | src=Mr Chandio otp | qsize=55
+2026-12-25 13:33:02,936 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002717088045 | text=🇾🇪 YE | 😳 IMO
+🦋
+📞 +9677****4430
+
+____________________
+🐍 OTP: 7660 🐍
+
+📩 Full Mess
+2026-12-25 13:33:03,107 - __main__ - INFO - 📥 QUEUED | src=Mr Chandio otp | qsize=56
+2026-12-25 13:33:04,746 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:33:04,761 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:33:06,292 - __main__ - INFO - PVT_OK | user=8321155741 num=+923557169500 otp=833517 voice=True
+2026-12-25 13:33:06,297 - __main__ - INFO - PVT_SUMMARY | num=+923557169500 otp=833517 ok=1 total=1
+2026-12-25 13:33:06,297 - __main__ - INFO - Ambiguous delivered to +923557169500 (svc=whatsapp)
+2026-12-25 13:33:06,510 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇸🇩 #SD 📩 +2491CDY242 |
+🎙 Arabic
+لا تشارك رمز واتساب للأعمال مع أحد ‎241-567
+rJbA
+2026-12-25 13:33:06,511 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=57
+2026-12-25 13:33:07,078 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=8474129177 num=+923557372500
+2026-12-25 13:33:07,110 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=9299606620 num=+923557372500
+2026-12-25 13:33:07,218 - __main__ - INFO - FAKE_CALL_NOTIF_SENT | user=8985638850 num=+923557372500
+2026-12-25 13:33:07,820 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY561 |
+🎙 English
+<#> Your WhatsApp Business code 292-655
+Don't s
+2026-12-25 13:33:07,993 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=58
+2026-12-25 13:33:11,819 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY849 |
+🎙 English
+<#> Your WhatsApp code: 362-959
+Don't share thi
+2026-12-25 13:33:11,821 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=59
+2026-12-25 13:33:12,925 - __main__ - INFO - 📨 MSG_SEEN | chat=-1003838278761 | text=🇫🇰 |☎️ +5005••2430 | 🗣 Unknown
+2026-12-25 13:33:13,163 - __main__ - INFO - VOICE_DOWNLOADED | path=voice_cache/voice_1095697.ogg
+2026-12-25 13:33:13,332 - __main__ - INFO - 📥 QUEUED | src=AliOTPs | qsize=60
+2026-12-25 13:33:14,818 - __main__ - INFO - 📨 MSG_SEEN | chat=-1002864196056 | text=🇲🇾 #MY 📩 +6014CDY908 |
+🎙 English
+<#> Your WhatsApp Business code 582-909
+Don't s
+2026-12-25 13:33:14,820 - __main__ - INFO - 📥 QUEUED | src=Nexus Otp Group | qsize=61
+2026-12-25 13:33:17,139 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:33:18,034 - __main__ - INFO - PVT_OK | user=8474129177 num=+923557372500 otp=833517 voice=True
+2026-12-25 13:33:18,061 - __main__ - INFO - PVT_OK | user=9299606620 num=+923557372500 otp=833517 voice=True
+2026-12-25 13:33:18,075 - __main__ - INFO - Loaded 3006 users from users.json
+2026-12-25 13:33:18,125 - __main__ - INFO - PVT_REWARD | user=9299606620 amt=0.005500
