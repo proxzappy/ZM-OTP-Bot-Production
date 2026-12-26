@@ -31,7 +31,7 @@ from telegram.request import HTTPXRequest
 from telethon import TelegramClient, events
 from telethon.sessions import StringSession
 
-BOT_TOKEN = "8820725657:AAGOwpnJMQ3Jic5fAMJZ4LwMNh5W3iBhqAQ"
+BOT_TOKEN = "8820725657:AAGMjRozpfWv-_F8RXwdYd-XtMwxq11PthA"
 BOT_NAME = "ᴢᴍ ᴏᴛᴘ ʙᴏᴛ"
 BOT_URL = "https://t.me/zm_wa_otp_bot"
 ADMIN_USER_ID = 7681558495
@@ -54,7 +54,7 @@ AUTO_POLL_INTERVAL = 2
 AUTO_LAST_ID_FILE = "auto_last_id.json"
 SERVICE_HTTP_TIMEOUT = 15
 
-FORWARDER_BOT_TOKEN = "8929869047:AAEYTfO9njat0mdHeDVnVE7bpsJgiLpiS3w"
+FORWARDER_BOT_TOKEN = "8929869047:AAHz7mYzgMwNvoXZdtNMTOC7nc1TYq2KG9I"
 FORWARDER_BOT_NAME = "ᴢᴍ ꜰᴏʀᴡᴀʀᴅᴇʀ ʙᴏᴛ"
 
 COHERE_API_KEY = "h1a50HLZiJSGV3L2HsMcDtfIZmj1hRRmHROJguxE"
@@ -1350,6 +1350,35 @@ def _has_proper_otp(text: str) -> bool:
         return True
     return False
 
+def _extract_region_fallback(text: str) -> Optional[str]:
+    if not text:
+        return None
+    for m in re.finditer(r"\+\d{8,15}", text):
+        try:
+            parsed = phonenumbers.parse(m.group(0), None)
+            rc = phonenumbers.region_code_for_number(parsed)
+            if rc and rc != "XX":
+                return rc
+        except Exception:
+            continue
+    m = re.search(r"\+(\d{1,4})\*{2,}", text)
+    if m:
+        prefix = m.group(1)
+        for suffix_len in (9, 8, 7, 6):
+            try:
+                test_num = f"+{prefix}{'0' * suffix_len}"
+                parsed = phonenumbers.parse(test_num, None)
+                rc = phonenumbers.region_code_for_number(parsed)
+                if rc and rc != "XX":
+                    return rc
+            except Exception:
+                continue
+    low = text.lower()
+    for country_name, region_code in _COUNTRY_NAME_TO_REGION.items():
+        if len(country_name) >= 4 and country_name in low:
+            return region_code
+    return None
+
 def _detect_call_notification(text: str) -> Optional[str]:
     if not text:
         return None
@@ -1447,6 +1476,11 @@ async def _handle_call_notification(event, text: str, source_title: str):
                 pass
         if not full_number:
             logger.info(f"CALL_DETECTED no match | src={source_title}")
+            return
+
+        otp_type = await asyncio.to_thread(db_get_number_otp_type, full_number)
+        if otp_type != "voice":
+            logger.info(f"CALL_DETECTED skipped — not voice | num={full_number} type={otp_type}")
             return
 
         users = await asyncio.to_thread(db_get_all_users_by_number, full_number)
@@ -4007,8 +4041,17 @@ async def process_otp_event(number: str, service: str, otp: Optional[str], text:
             rs_rc, _ = extract_region_suffix_any(text, region_override)
             if rs_rc:
                 region_override = rs_rc
-        if not region_override or len(region_override) != 2 or region_override == "XX":
-            region_override = "XX"
+        if not region_override or region_override == "XX" or len(region_override) != 2:
+            fb_rc = _extract_region_fallback(text)
+            if fb_rc:
+                region_override = fb_rc
+        if not region_override or region_override == "XX" or len(region_override) != 2:
+            record_skip(f"UNMATCHED_NO_REGION: {source} | num={number} | text={str(text or '')[:100]}")
+            return False
+        has_region = await asyncio.to_thread(region_has_numbers, region_override)
+        if not has_region:
+            record_skip(f"UNMATCHED_REGION_EMPTY: {source} | num={number} | rc={region_override}")
+            return False
         detected_service = service if service and service != "Unknown" else detect_service(text)
         detected_service = normalize_service_name(detected_service, "Unknown")
         signature = make_otp_signature(None, otp, text, ts)
@@ -4017,17 +4060,17 @@ async def process_otp_event(number: str, service: str, otp: Optional[str], text:
             return False
         display_num = number if number and number != "Unknown" else "Unknown"
         entry = {
-        "number_norm": None,
-        "number": display_num,
-        "service": detected_service,
-        "otp": otp,
-        "text": text,
-        "ts": ts,
-        "source": source,
-        "rc": region_override if region_override != "XX" else None,
-        "flag": flag_override or (get_flag_emoji(region_override) if region_override != "XX" else "🌍"),
-        "match_type": "unmatched",
-        "voice_path": voice_path,
+            "number_norm": None,
+            "number": display_num,
+            "service": detected_service,
+            "otp": otp,
+            "text": text,
+            "ts": ts,
+            "source": source,
+            "rc": region_override,
+            "flag": flag_override or get_flag_emoji(region_override),
+            "match_type": "unmatched",
+            "voice_path": voice_path,
         }
         asyncio.create_task(_deliver_otp_realtime(entry))
         logger.info(f"Unmatched → forwarder | rc={region_override} otp={otp}")
@@ -5023,6 +5066,10 @@ async def deliver_private_otps(number, service, otp, text, region_override=None,
         else:
             reward_pkr = await asyncio.to_thread(db_get_number_reward, number, service)
 
+        if otp_type is None:
+            otp_type = await asyncio.to_thread(db_get_number_otp_type, number)
+        is_voice = (otp_type == "voice")
+
         users_with_pending = set()
         for user_id, bot_token in users:
             had_pending = await _delete_call_notification(number, user_id)
@@ -5031,7 +5078,7 @@ async def deliver_private_otps(number, service, otp, text, region_override=None,
 
         async def process_one_user(user_id, bot_token):
             try:
-                if user_id not in users_with_pending:
+                if is_voice and user_id not in users_with_pending:
                     await _send_fake_call_notification(number, user_id, bot_token, service)
                     await asyncio.sleep(3)
 
@@ -5067,7 +5114,6 @@ async def deliver_private_otps(number, service, otp, text, region_override=None,
         await asyncio.gather(*tasks, return_exceptions=True)
     except Exception as e:
         logger.error(f"deliver_private_otps failed: {e}")
-
 async def send_private_otp(user_id, number, service, otp, sms_text, bot_token=None,
                            region_override=None, flag_override=None, reward_display=None, reward_pkr=0.0,
                            otp_type=None, voice_path=None):
@@ -12203,7 +12249,7 @@ async def unknown_callback_logger(update: Update, context: ContextTypes.DEFAULT_
     logger.warning(f"UNHANDLED_CALLBACK | {q.data}")
     try:
         await q.answer("⚠️ Unknown action", show_alert=False)
-    except Exception:a
+    except Exception:
         pass
 
 
